@@ -22,7 +22,11 @@ Requires Docker Compose, tmux, and Python 3. Start this **instead of** the stand
 open http://127.0.0.1:3000
 ```
 
-Stop with `./stack.sh down`. The stack publishes on localhost. Grafana allows anonymous viewing. Keep `.build/admin-password` private.
+Ports bind to localhost. Local users can view Grafana and query metrics without signing in. Use `./stack.sh up --with-lab` to also collect and store ANE Lab metrics.
+
+`./stack.sh down` keeps both volumes. Prometheus retention targets: 7 days or 512 MB, whichever comes first. Keep `.build/admin-password` private (mode 600). It initializes the account once; change an existing password in Grafana.
+
+`monitoring/post.py` saves benchmarks privately in `.build/staged/results.json`. Review the device name, run ID, timestamps and measurements before publishing to `.build/dashboards/`.
 
 ## Reading the metrics
 
