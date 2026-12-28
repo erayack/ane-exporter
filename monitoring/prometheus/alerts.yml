@@ -1,0 +1,27 @@
+groups:
+  - name: ane
+    rules:
+      - alert: ANEExporterDown
+        expr: up{job="ane-exporter"} == 0 or absent(up{job="ane-exporter"})
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: "Prometheus cannot reach the macOS exporter"
+      - alert: ANESamplerStale
+        expr: (time() - ane_exporter_last_sample_timestamp_seconds > 5) or (ane_exporter_sample_success == 0)
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: "No recent IOReport sample"
+      - alert: ANEChannelUnavailable
+        expr: apple_ane_energy_available == 0 or apple_ane_commands_available == 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "An expected ANE channel is missing on this OS"
+      - alert: AppleThermalPressure
+        expr: apple_thermal_state >= 2
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: "macOS reports serious or critical thermal pressure"
