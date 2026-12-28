@@ -2,6 +2,8 @@
 
 A native Prometheus exporter for the Apple Neural Engine on macOS. Reports ANE driver activity, system-wide power and energy, unified memory, and thermal pressure. No sudo or third-party runtime required.
 
+![Grafana overview of ANE driver activity, system power, thermal pressure and unified memory](monitoring/overview.png)
+
 ## Run
 
 Install Xcode Command Line Tools, then run:
