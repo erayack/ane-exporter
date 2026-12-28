@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from statistics import median
 import sys
+from tempfile import NamedTemporaryFile
 
 OUT=Path(__file__).resolve().parents[1]/".build"/"dashboards"
 source={"type":"grafana-testdata-datasource","uid":"ane-archive"}
@@ -75,10 +76,13 @@ def generate(run):
         populate(panel,list(engines.values()),[list(values.values())])
     panels[8]["fieldConfig"]["defaults"].update(unit="suffix: mJ")
     panels[8]["title"]="8 layers  ·  System energy / evaluation"
-    path=OUT/"results.json"
-    tmp=path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(report,indent=2)+"\n")
-    tmp.replace(path)
+    # The dashboards directory is provisioned for anonymous Grafana viewers.
+    path=OUT.parent/"staged"/"results.json"
+    path.parent.mkdir(mode=0o700,exist_ok=True)
+    data=json.dumps(report,indent=2)+"\n"
+    with NamedTemporaryFile(mode="w",dir=path.parent,delete=False) as tmp:
+        tmp.write(data)
+    Path(tmp.name).replace(path)
     print(path,stats,throughput,latency,energy,len(windows))
 
 if __name__=="__main__":
