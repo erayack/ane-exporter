@@ -4,6 +4,5 @@ __pycache__/
 .env
 .env.*
 *.log
-/docs/*.zip
-# Older local capture; curated dashboard previews are in docs/grafana/.
-/docs/overview.png
+*.png
+*.zip
